@@ -33,6 +33,14 @@ A real credential must not be invented, requested in chat, exposed in a command,
 Recommended next-agent action:
 Create a local ignored `.env.local` using the developer's own TMDB token, restart Vite, and test the full journey from filtered spin through director lock and favorites. Do not copy the token into logs or handoff documents.
 
+Claude review pass (still no token available):
+
+- Read all 22 handwritten `.jsx`/`.js`/`.css` files against the DO-NOT-CHANGE rules and course scope. No confirmed bugs found; no code changes made.
+- `npm run lint`: PASS (oxlint, no warnings).
+- `npm run build`: PASS, `dist` generated (253.81 kB JS / 12.67 kB CSS before gzip).
+- Confirmed `src/services/tmdb.js` fails safely with a clear message when the token is missing, and every API function checks `response.ok`.
+- Live TMDB success flow (filter → spin → movie → director → lock → reroll → unlock → favorite) is still NOT RUN. Flag stays OPEN until a token is added.
+
 ---
 
 ## REVIEW FLAG 002
@@ -63,3 +71,6 @@ A server-side proxy would increase architecture and move the application beyond 
 
 Recommended next-agent action:
 Preserve the current implementation for class scope. Record a server-side proxy as a future hardening task and only implement one after Joseph explicitly approves the expanded scope.
+
+Claude review pass:
+Joseph confirmed this is a school project and the TMDB key's secrecy is not a concern for this phase; he does not need a proxy implemented now. Recommendation stands: keep current implementation, defer any proxy work indefinitely unless scope changes.
