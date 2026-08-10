@@ -94,12 +94,13 @@ The favorite handler checks movie IDs. It uses `filter()` to remove a movie and 
 
 ## Where visual styles live
 
-- `global.css`: color variables, typography, buttons, focus ring
-- `components.css`: navigation, filters, cards, lock banner, loading, errors, footer
-- `pages.css`: hero, roulette reveal, details, archive, grids, empty states
+- `global.css`: Lovable color variables, Bodoni/Archivo typography, atmosphere, buttons, focus ring
+- `components.css`: navigation, filters, poster cards, lock banner, loading, errors, film strip, footer
+- `pages.css`: projector hero, roulette reveal, movie details, director archive, vault, and about layouts
 - `animations.css`: visual keyframes and reduced-motion protection
+- `responsive.css`: Lovable's 1200, 900, and 600 pixel layout changes
 
-Antigravity's visual work is CSS-only. The React behavior was preserved.
+The final Lovable visual transfer keeps the visual complexity in CSS. The React behavior was preserved.
 
 ## Environment variables
 

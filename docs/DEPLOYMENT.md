@@ -13,13 +13,13 @@ Site name: jim-journey-into-movies
 Production URL: https://jim-journey-into-movies.netlify.app
 Admin URL: https://app.netlify.com/projects/jim-journey-into-movies
 Deployment date: 2026-08-10
-Production deploy ID: 6a7a34f4bf6499ee9bb01134
+Production deploy ID: 6a7a437e5ae74b74b9fc1f48
 ```
 
 Verified preview:
 
 ```text
-https://6a7a344797b2b4f00f637c3e--jim-journey-into-movies.netlify.app
+https://6a7a431b23f1d7c806d920f4--jim-journey-into-movies.netlify.app
 ```
 
 ## Git source
@@ -27,8 +27,8 @@ https://6a7a344797b2b4f00f637c3e--jim-journey-into-movies.netlify.app
 ```text
 Repository: Neem3995/project_JIM
 Branch: agent/jim-react-foundation
-Deployed application commit: ffbb36b
-Commit message: polish cinematic CSS theme and document Codex release handoff
+Deployed application commit: 9c6bc66
+Commit message: match JIM to Lovable visual direction
 ```
 
 The final release-documentation commit was created after the production upload. It does not change the deployed React or CSS files.
@@ -49,8 +49,8 @@ Publish directory: dist
 - `npm install`: PASS, zero reported vulnerabilities
 - `npm run lint`: PASS, zero warnings or errors
 - `npm run build`: PASS
-- Production CSS: 19.82 kB before gzip
-- Production JavaScript: 253.81 kB before gzip, 80.13 kB gzip
+- Production CSS: 27.71 kB before gzip, 6.55 kB gzip
+- Production JavaScript: 262.72 kB before gzip, 82.45 kB gzip
 - `git diff --check`: PASS
 - 22 of 22 handwritten `.jsx`, `.js`, and `.css` files include `FILE NOTES`
 - No credential-like JWT was found
@@ -60,6 +60,12 @@ Publish directory: dist
 - Netlify preview Home and direct routes: PASS
 - Netlify production Home, About, and Roulette: PASS
 - Production browser console: no warnings or errors
+
+## Lovable visual integration
+
+The production source now uses the visual system from the connected Lovable project `Cinematech Journeys` at commit `4b077e2c`. The transfer includes Bodoni Moda and Archivo typography, the obsidian/ivory/gold token system, film grain and vignette overlays, editorial buttons and rules, the poster wall, film strip, roulette presentation, Director Lock temperature change, archive styling, and the 1200/900/600 responsive breakpoints.
+
+The existing React Router, TMDB service, favorites, random selection, and Director Lock logic remain in place. Lovable's separate demo router and static movie data were not copied over the working application.
 
 ## Required TMDB environment variable
 
