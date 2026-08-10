@@ -51,7 +51,7 @@ function DirectorDetails(props) {
 
   if (error) {
     return (
-      <div className="pageWidth simplePage">
+      <div className="page shell simple-page">
         <ErrorMessage message={error} onRetry={handleRetry} />
       </div>
     );
@@ -65,9 +65,10 @@ function DirectorDetails(props) {
   const directorIsLocked = props.lockedDirector?.id === director.id;
 
   return (
-    <div className="directorPage pageWidth">
-      <header className="directorHeader">
-        <div className="directorPortrait">
+    <main className="page director-page">
+      <div className="shell">
+      <header className="director-page__hero">
+        <div className="director-hero__portrait">
           {profileUrl ? (
             <img src={profileUrl} alt={`${director.name} portrait`} />
           ) : (
@@ -75,20 +76,20 @@ function DirectorDetails(props) {
           )}
         </div>
 
-        <div className="directorIntro">
+        <div className="director-hero__intro">
           <p className="eyebrow">Director archive</p>
-          <h1>{director.name}</h1>
+          <h1 className="director-hero__name display">{director.name}</h1>
           {director.birthday && <p>Born {director.birthday}</p>}
-          <p className="biography">
+          <p className="director-biography">
             {director.biography || "TMDB does not currently have a biography for this filmmaker."}
           </p>
           {directorIsLocked ? (
-            <button className="secondaryButton" onClick={props.onUnlockDirector}>
+            <button className="btn" onClick={props.onUnlockDirector}>
               Unlock director
             </button>
           ) : (
             <button
-              className="primaryButton"
+              className="btn btn--gold"
               onClick={function () {
                 props.onLockDirector(director);
               }}
@@ -99,15 +100,15 @@ function DirectorDetails(props) {
         </div>
       </header>
 
-      <section className="filmographySection">
-        <div className="sectionHeading">
+      <section className="director-filmography">
+        <div className="section-head filmography-head">
           <p className="eyebrow">A filmography</p>
           <h2>Directed works</h2>
           <p>{movies.length} movies found in the TMDB archive.</p>
         </div>
 
         {movies.length > 0 ? (
-          <div className="movieGrid archiveGrid">
+          <div className="favorite-grid archive-grid">
             {movies.map(function (movie) {
               return (
                 <MovieCard
@@ -120,10 +121,11 @@ function DirectorDetails(props) {
             })}
           </div>
         ) : (
-          <p className="emptyMessage">No directed movies were found for this person.</p>
+          <p className="vault-empty">No directed movies were found for this person.</p>
         )}
       </section>
-    </div>
+      </div>
+    </main>
   );
 }
 

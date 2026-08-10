@@ -1,8 +1,11 @@
 function Loading(props) {
   return (
-    <div className="loadingBox" role="status" aria-live="polite">
-      <span className="loadingReel" aria-hidden="true"></span>
-      <p>{props.message || "Opening the archive..."}</p>
+    <div className="loading" role="status" aria-live="polite">
+      <div className="loading__shutter" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </div>
+      <p className="loading__label">{props.message || "Opening the archive..."}</p>
+      <div className="loading__bar" aria-hidden="true"><i></i></div>
     </div>
   );
 }

@@ -9,29 +9,34 @@ function MovieCard(props) {
   const posterUrl = getImageUrl(movie.poster_path);
 
   return (
-    <article className="movieCard">
-      <Link className="posterLink" to={`/movie/${movie.id}`}>
+    <article className="movie-card">
+      <Link className="movie-card__poster poster" to={`/movie/${movie.id}`}>
+        <span className="poster__perf poster__perf--left" aria-hidden="true"></span>
+        <span className="poster__perf poster__perf--right" aria-hidden="true"></span>
         {posterUrl ? (
-          <img src={posterUrl} alt={`${title} poster`} loading="lazy" />
+          <img className="poster__image" src={posterUrl} alt={`${title} poster`} loading="lazy" />
         ) : (
           <div className="imagePlaceholder" role="img" aria-label={`No poster for ${title}`}>
             <span>No poster available</span>
           </div>
         )}
+        <div className="movie-card__hover">
+          <p className="movie-card__director">Open the archive</p>
+        </div>
       </Link>
 
-      <div className="movieCardContent">
+      <div className="movie-card__content">
         <p className="eyebrow">{year}</p>
         <h3>{title}</h3>
-        <p className="movieRating">★ {rating}</p>
+        <p className="movie-card__rating">★ {rating}</p>
 
-        <div className="movieCardActions">
-          <Link className="smallButton" to={`/movie/${movie.id}`}>
+        <div className="movie-card__actions">
+          <Link className="btn btn--ghost" to={`/movie/${movie.id}`}>
             View movie
           </Link>
           {props.onToggleFavorite && (
             <button
-              className="favoriteButton"
+              className="btn btn--ghost favorite-button"
               aria-pressed={props.isFavorite}
               onClick={function () {
                 props.onToggleFavorite(movie);

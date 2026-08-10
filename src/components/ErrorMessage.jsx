@@ -1,11 +1,12 @@
 function ErrorMessage(props) {
   return (
-    <div className="errorBox" role="alert">
-      <p>{props.message}</p>
+    <div className="error-message" role="alert">
+      <h2 className="error-message__title display">The projector stopped.</h2>
+      <p className="lede error-message__text">{props.message}</p>
       {props.onRetry && (
-        <button className="secondaryButton" onClick={props.onRetry}>
-          Try again
-        </button>
+        <div className="btn-row error-message__actions">
+          <button className="btn btn--gold" onClick={props.onRetry}>Try again</button>
+        </div>
       )}
     </div>
   );

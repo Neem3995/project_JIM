@@ -3,15 +3,19 @@ import MovieCard from "../components/MovieCard.jsx";
 
 function Favorites(props) {
   return (
-    <div className="favoritesPage pageWidth simplePage">
-      <header className="pageIntro">
+    <main className="page">
+      <div className="shell">
+      <header className="vault-head">
+        <div>
         <p className="eyebrow">Your watch shelf</p>
-        <h1>Favorites</h1>
+        <h1 className="vault-head__title display">Favorites</h1>
         <p>Movies stay here in this browser until you remove them.</p>
+        </div>
+        <p className="eyebrow">{props.favorites.length} saved</p>
       </header>
 
       {props.favorites.length > 0 ? (
-        <div className="movieGrid">
+        <div className="favorite-grid">
           {props.favorites.map(function (movie) {
             return (
               <MovieCard
@@ -24,15 +28,16 @@ function Favorites(props) {
           })}
         </div>
       ) : (
-        <section className="emptyState">
+        <section className="vault-empty">
           <p className="eyebrow">The shelf is empty</p>
-          <h2>Save something worth remembering.</h2>
-          <Link className="primaryButton" to="/roulette">
+          <h2 className="vault-empty__title display">Save something worth remembering.</h2>
+          <Link className="btn btn--gold" to="/roulette">
             Find a movie
           </Link>
         </section>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
 

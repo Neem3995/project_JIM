@@ -1,312 +1,117 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&display=swap");
 
 :root {
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f7f0e5;
-  background: #090909;
+  --jim-obsidian: #070707;
+  --jim-black: #0b0b0b;
+  --jim-charcoal: #111111;
+  --jim-charcoal-2: #181818;
+  --jim-line: rgba(241, 236, 226, 0.13);
+  --jim-line-strong: rgba(241, 236, 226, 0.28);
+  --jim-ivory: #f1ece2;
+  --jim-ivory-dim: #a39d93;
+  --jim-ivory-faint: rgba(241, 236, 226, 0.42);
+  --jim-gold: #c8a24d;
+  --jim-gold-bright: #e3c27c;
+  --jim-gold-deep: #8a6c2c;
+  --jim-crimson: #6e161b;
+  --jim-crimson-bright: #a8232b;
+  --jim-bg: var(--jim-obsidian);
+  --jim-fg: var(--jim-ivory);
+  --font-display: "Bodoni Moda", Didot, "Times New Roman", serif;
+  --font-ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --step--1: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step-0: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);
+  --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+  --step-3: clamp(2.1rem, 1.5rem + 3vw, 3.6rem);
+  --step-4: clamp(3rem, 1.6rem + 6.4vw, 7rem);
+  --step-5: clamp(4rem, 0.5rem + 15vw, 15rem);
+  --tracking-ui: 0.22em;
+  --tracking-wide: 0.38em;
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3.25rem;
+  --space-6: 5.5rem;
+  --space-7: 9rem;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --measure: 62ch;
+  --radius-xs: 2px;
+  --hairline: 1px;
+  --shadow-poster: 0 40px 80px -30px rgba(0, 0, 0, 0.95), 0 4px 18px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 60px 100px -40px rgba(0, 0, 0, 1);
+  --glow-projector: radial-gradient(60% 80% at 50% 0%, rgba(200, 162, 77, 0.16), rgba(7, 7, 7, 0) 70%);
+  --ease-cine: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease-shutter: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-fast: 240ms;
+  --dur-mid: 620ms;
+  --dur-slow: 1200ms;
+  color: var(--jim-fg);
+  background: var(--jim-bg);
+  font-family: var(--font-ui);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  --bg: #090909;
-  --bg-soft: #111111;
-  --panel: #171614;
-  --panel-light: #22201c;
-  --panel-glass: rgba(23, 22, 20, 0.65);
-  --text: #f7f0e5;
-  --text-soft: #b9b1a5;
-  --text-dim: #7a7469;
-  --gold: #d9a441;
-  --gold-light: #f1ca78;
-  --gold-dim: rgba(217, 164, 65, 0.22);
-  --crimson: #a72c34;
-  --crimson-soft: rgba(167, 44, 52, 0.35);
-  --accent-teal: #3d7a82;
-  --line: rgba(247, 240, 229, 0.14);
-  --line-gold: rgba(217, 164, 65, 0.3);
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
-  --shadow-gold: 0 8px 40px rgba(217, 164, 65, 0.12);
-  --shadow-lift: 0 20px 50px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(217, 164, 65, 0.08);
-  --glow-gold: 0 0 30px rgba(217, 164, 65, 0.18);
-  --glow-crimson: 0 0 30px rgba(167, 44, 52, 0.2);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-* {
-  box-sizing: border-box;
+.jim-locked {
+  --jim-line: rgba(200, 162, 77, 0.22);
+  --jim-line-strong: rgba(200, 162, 77, 0.5);
+  --jim-bg: #080604;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; background: var(--jim-bg); color: var(--jim-fg); font-family: var(--font-ui); font-size: var(--step-0); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.55; }
+h1, h2, h3, p { margin-top: 0; }
+::selection { background: var(--jim-gold); color: var(--jim-obsidian); }
+:focus-visible { outline: 1px solid var(--jim-gold); outline-offset: 3px; }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 80% 8%, rgba(167, 44, 52, 0.16), transparent 32rem),
-    radial-gradient(ellipse at 15% 50%, rgba(217, 164, 65, 0.08), transparent 36rem),
-    radial-gradient(ellipse at 50% 100%, rgba(61, 122, 130, 0.06), transparent 30rem),
-    var(--bg);
-}
+.app-shell { display: flex; min-height: 100vh; flex-direction: column; }
+.app-content { flex: 1; }
+.jim-grain, .jim-vignette { position: fixed; inset: -50%; z-index: 900; pointer-events: none; }
+.jim-grain { opacity: 0.32; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>"); animation: grain-shift 900ms steps(4) infinite; }
+.jim-vignette { inset: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(7,7,7,0) 42%, rgba(7,7,7,0.78) 100%); }
 
-body,
-button,
-select {
-  font: inherit;
-}
+.display { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 0.86; letter-spacing: -0.02em; text-wrap: balance; }
+.display--italic { font-style: italic; }
+.eyebrow { margin: 0; color: var(--jim-ivory-dim); font-size: var(--step--1); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.eyebrow--gold { color: var(--jim-gold); }
+.lede { max-width: var(--measure); margin: 0; color: var(--jim-ivory-dim); font-size: var(--step-1); line-height: 1.5; }
+.meta-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); color: var(--jim-ivory-dim); font-size: var(--step--1); letter-spacing: var(--tracking-ui); text-transform: uppercase; }
 
-button,
-a,
-select {
-  -webkit-tap-highlight-color: transparent;
-}
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; padding: 1.05em 2.1em; overflow: hidden; isolation: isolate; border: var(--hairline) solid var(--jim-line-strong); border-radius: var(--radius-xs); color: var(--jim-ivory); font-size: var(--step--1); font-weight: 500; letter-spacing: var(--tracking-ui); text-transform: uppercase; transition: color var(--dur-fast) var(--ease-cine), border-color var(--dur-fast), transform var(--dur-fast); }
+.btn::after { position: absolute; inset: 0; z-index: -1; background: var(--jim-ivory); content: ""; transform: scaleY(0); transform-origin: bottom; transition: transform var(--dur-fast) var(--ease-shutter); }
+.btn:hover { color: var(--jim-obsidian); border-color: var(--jim-ivory); }
+.btn:hover::after { transform: scaleY(1); }
+.btn--gold { color: var(--jim-gold-bright); border-color: rgba(200,162,77,0.55); }
+.btn--gold::after { background: var(--jim-gold); }
+.btn--ghost { padding-inline: 0; border-color: transparent; color: var(--jim-ivory-dim); }
+.btn--ghost::after { display: none; }
+.btn--ghost:hover { color: var(--jim-ivory); border-color: transparent; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
-button,
-select {
-  color: inherit;
-}
-
-button {
-  border: 0;
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  line-height: 0.96;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
-}
-
-h1 {
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  letter-spacing: -0.04em;
-}
-
-h2 {
-  font-size: clamp(2rem, 4vw, 4rem);
-  letter-spacing: -0.025em;
-}
-
-h3 {
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
-}
-
-p {
-  color: var(--text-soft);
-  line-height: 1.75;
-}
-
-::selection {
-  background: rgba(217, 164, 65, 0.35);
-  color: var(--text);
-}
-
-:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 6px rgba(241, 202, 120, 0.15);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: var(--panel-light);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-dim);
-}
-
-.appShell {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
-
-.appShell main {
-  flex: 1;
-}
-
-.pageWidth {
-  width: min(1180px, calc(100% - 3rem));
-  margin-inline: auto;
-}
-
-.eyebrow {
-  margin-bottom: 0.8rem;
-  color: var(--gold-light);
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.primaryButton,
-.secondaryButton,
-.smallButton,
-.favoriteButton,
-.textButton {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-weight: 700;
-  letter-spacing: 0.025em;
-  transition:
-    transform 250ms var(--ease-out-expo),
-    background-color 250ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease;
-}
-
-.primaryButton {
-  padding: 0.9rem 1.6rem;
-  background: linear-gradient(135deg, var(--gold), #c89430);
-  color: #17120a;
-  box-shadow: 0 4px 20px rgba(217, 164, 65, 0.25);
-}
-
-.primaryButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(217, 164, 65, 0.35);
-}
-
-.primaryButton:active {
-  transform: translateY(0) scale(0.97);
-  box-shadow: 0 2px 12px rgba(217, 164, 65, 0.2);
-}
-
-.secondaryButton {
-  padding: 0.85rem 1.35rem;
-  border: 1px solid var(--line);
-  background: rgba(9, 9, 9, 0.7);
-  backdrop-filter: blur(8px);
-}
-
-.secondaryButton:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-gold);
-  box-shadow: var(--glow-gold);
-}
-
-.secondaryButton:active {
-  transform: translateY(0) scale(0.97);
-}
-
-.smallButton,
-.favoriteButton {
-  min-height: 38px;
-  padding: 0.6rem 0.85rem;
-  font-size: 0.82rem;
-}
-
-.smallButton {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.smallButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(247, 240, 229, 0.15);
-}
-
-.smallButton:active {
-  transform: translateY(0) scale(0.97);
-}
-
-.favoriteButton {
-  border: 1px solid var(--line);
-  background: transparent;
-}
-
-.favoriteButton[aria-pressed="true"] {
-  border-color: rgba(167, 44, 52, 0.8);
-  color: #ffb7bd;
-  box-shadow: 0 0 16px rgba(167, 44, 52, 0.15);
-}
-
-.favoriteButton:hover {
-  transform: translateY(-2px);
-  border-color: rgba(167, 44, 52, 0.5);
-}
-
-.favoriteButton:active {
-  transform: translateY(0) scale(0.97);
-}
-
-.textButton {
-  min-height: 36px;
-  padding: 0.4rem 0.7rem;
-  background: transparent;
-  color: var(--text-soft);
-}
-
-.textButton:hover {
-  transform: translateY(-2px);
-  color: var(--text);
-}
-
-.textButton:active {
-  transform: translateY(0) scale(0.97);
-}
-
-.buttonRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
+.shell { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: var(--gutter); }
+.page { min-height: 100vh; padding-top: 8.5rem; padding-bottom: var(--space-7); animation: page-enter var(--dur-mid) var(--ease-cine) both; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: var(--hairline) solid var(--jim-line); }
+.simple-page { display: grid; align-content: center; }
 
 /*
 ==================================================
 FILE NOTES
 ==================================================
 PURPOSE:
-- Sets shared colors, typography, sizing, focus, buttons, and page-width rules.
+- Matches Lovable's JIM tokens, type, atmosphere, layout helpers, and button system.
 MAJOR SECTIONS:
-- Google Fonts import, theme variables (expanded with gold-dim, crimson-soft, accent-teal, glow variables, easing curves), element reset, typography (Playfair Display headings, Inter body), text selection, accessibility focus (double-ring glow), custom scrollbar, layout helpers, and buttons (gradient primary, glassmorphism secondary, active press states).
+- Theme variables, resets, grain and vignette layers, typography, buttons, and page shells.
 RESPONSIVE BEHAVIOR:
-- clamp() lets headings scale smoothly and pageWidth keeps safe side space.
+- Fluid type and gutter variables scale without changing React.
 SAFE PLACES TO EDIT:
-- Teammates can change theme variables, fonts, and button colors without touching React behavior.
+- Colors, type scale, spacing tokens, and button borders are safe visual changes.
 ==================================================
 */

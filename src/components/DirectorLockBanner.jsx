@@ -6,17 +6,20 @@ function DirectorLockBanner(props) {
   }
 
   return (
-    <aside className="lockBanner" aria-live="polite">
+    <aside className="director-lock-banner" aria-live="polite">
       <div>
-        <span className="lockLabel">Director locked</span>
-        <strong>{props.lockedDirector.name}</strong>
+        <p className="eyebrow eyebrow--gold">Director locked</p>
+        <h2 className="director-lock-banner__name display">{props.lockedDirector.name}</h2>
+        <p className="eyebrow director-lock-banner__note">
+          JIM will only choose films directed by this filmmaker.
+        </p>
       </div>
 
-      <div className="lockActions">
-        <Link className="smallButton" to="/roulette">
+      <div className="btn-row">
+        <Link className="btn btn--gold" to="/roulette">
           Roll their films
         </Link>
-        <button className="textButton" onClick={props.onUnlockDirector}>
+        <button className="btn" onClick={props.onUnlockDirector}>
           Unlock director
         </button>
       </div>

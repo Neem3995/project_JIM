@@ -32,6 +32,14 @@ function App() {
     localStorage.setItem("jimFavorites", JSON.stringify(favorites));
   }, [favorites]);
 
+  useEffect(function () {
+    document.documentElement.classList.toggle("jim-locked", Boolean(lockedDirector));
+
+    return function () {
+      document.documentElement.classList.remove("jim-locked");
+    };
+  }, [lockedDirector]);
+
   function handleToggleFavorite(movie) {
     const movieIsSaved = favorites.some(function (favorite) {
       return favorite.id === movie.id;
@@ -66,14 +74,16 @@ function App() {
   }
 
   return (
-    <div className="appShell">
-      <Navbar />
+    <div className="app-shell">
+      <div className="jim-grain" aria-hidden="true"></div>
+      <div className="jim-vignette" aria-hidden="true"></div>
+      <Navbar favorites={favorites} lockedDirector={lockedDirector} />
       <DirectorLockBanner
         lockedDirector={lockedDirector}
         onUnlockDirector={handleUnlockDirector}
       />
 
-      <main>
+      <div className="app-content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route
@@ -122,7 +132,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </main>
+      </div>
 
       <Footer />
     </div>

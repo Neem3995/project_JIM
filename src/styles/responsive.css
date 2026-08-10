@@ -1,0 +1,56 @@
+@media (max-width: 1200px) {
+  .home-hero__wall { grid-template-columns: repeat(2,130px); opacity: 0.4; }
+  .movie-page__hero { grid-template-columns: 240px 1fr; }
+  .director-page__hero { grid-template-columns: 1fr 260px; }
+}
+
+@media (max-width: 900px) {
+  .navbar__links { display: none; }
+  .navbar__toggle { display: block; }
+  .home-hero { min-height: 92vh; padding-top: 8rem; }
+  .home-hero__wall, .home-hero__index { display: none; }
+  .home-hero__foot { flex-direction: column; align-items: flex-start; }
+  .home-step { grid-template-columns: 4rem 1fr; row-gap: var(--space-2); }
+  .home-step__text { grid-column: 2; }
+  .filter-panel { grid-template-columns: repeat(2,1fr); }
+  .filter-panel__group:nth-child(3) { padding-left: 0; border-left: 0; }
+  .filter-panel__group:nth-child(n+3) { border-top: var(--hairline) solid var(--jim-line); }
+  .roulette-page__head { flex-direction: column; align-items: flex-start; }
+  .roulette-spin { grid-template-columns: 1fr; }
+  .revealContent, .movie-page__hero { grid-template-columns: 1fr; }
+  .revealContent .movie-card, .movie-page__hero .poster { width: min(240px,70vw); }
+  .director-page__hero { grid-template-columns: 1fr; }
+  .director-hero__intro { grid-column: 1; grid-row: 2; }
+  .director-hero__portrait { grid-column: 1; grid-row: 1; width: min(260px,70vw); }
+  .about-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .page { padding-top: 7rem; }
+  .home-hero__title { line-height: 0.84; }
+  .home-hero__sub { letter-spacing: 0.3em; }
+  .btn { padding: 1em 1.4em; }
+  .btn-row .btn { flex: 1 1 auto; }
+  .favorite-grid { grid-template-columns: repeat(2,1fr); gap: var(--space-3) var(--space-2); }
+  .vault-head { flex-direction: column; align-items: flex-start; }
+  .site-footer { flex-direction: column; }
+  .director-lock-banner { align-items: flex-start; padding: var(--space-3); }
+  .movie-card__actions { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 420px) {
+  .favorite-grid { grid-template-columns: 1fr; }
+}
+
+/*
+==================================================
+FILE NOTES
+==================================================
+PURPOSE:
+- Recreates Lovable's 1200, 900, and 600 pixel responsive recomposition.
+RESPONSIVE BEHAVIOR:
+- Hides the poster wall, opens mobile navigation, stacks page layouts, and reduces grids.
+SAFE PLACES TO EDIT:
+- Breakpoints, grid counts, and mobile spacing can change without touching behavior.
+==================================================
+*/

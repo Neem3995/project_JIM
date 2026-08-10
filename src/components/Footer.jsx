@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="siteFooter">
+    <footer className="site-footer">
       <p>JIM — Journey Into Movies</p>
       <p>Movie data provided by TMDB.</p>
     </footer>

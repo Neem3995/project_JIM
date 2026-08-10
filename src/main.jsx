@@ -6,6 +6,7 @@ import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/pages.css";
 import "./styles/animations.css";
+import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

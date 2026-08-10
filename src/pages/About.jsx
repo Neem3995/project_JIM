@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 
 function About() {
   return (
-    <div className="aboutPage pageWidth simplePage">
-      <header className="pageIntro">
+    <main className="page about-page">
+      <div className="shell">
+      <header>
         <p className="eyebrow">About the project</p>
-        <h1>A movie picker with a point of view.</h1>
+        <h1 className="about-page__title display">A movie picker with a point of view.</h1>
       </header>
 
-      <div className="aboutGrid">
+      <div className="about-columns">
         <section>
           <h2>Why JIM exists</h2>
           <p>
@@ -32,10 +33,12 @@ function About() {
         </section>
       </div>
 
-      <Link className="primaryButton" to="/roulette">
+      <p className="about-quote">Discover a movie. Discover the filmmaker. Follow the rabbit hole.</p>
+      <Link className="btn btn--gold" to="/roulette">
         Start the journey
       </Link>
-    </div>
+      </div>
+    </main>
   );
 }
 

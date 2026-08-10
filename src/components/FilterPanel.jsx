@@ -4,15 +4,10 @@ function FilterPanel(props) {
   }
 
   return (
-    <form className="filterPanel" onSubmit={props.onSubmit}>
-      <div className="filterHeading">
-        <p className="eyebrow">Set the mood</p>
-        <h2>Give JIM a few clues</h2>
-      </div>
-
-      <div className="filterGrid">
-        <label>
-          Genre
+    <form className="filter-form" onSubmit={props.onSubmit}>
+      <div className="filter-panel">
+        <label className="filter-panel__group">
+          <span className="filter-panel__label">Genre</span>
           <select name="genre" value={props.filters.genre} onChange={handleChange}>
             <option value="">Any genre</option>
             {props.genres.map(function (genre) {
@@ -25,8 +20,8 @@ function FilterPanel(props) {
           </select>
         </label>
 
-        <label>
-          Decade
+        <label className="filter-panel__group">
+          <span className="filter-panel__label">Decade</span>
           <select name="decade" value={props.filters.decade} onChange={handleChange}>
             <option value="">Any decade</option>
             <option value="2020">2020s</option>
@@ -40,8 +35,8 @@ function FilterPanel(props) {
           </select>
         </label>
 
-        <label>
-          Minimum rating
+        <label className="filter-panel__group">
+          <span className="filter-panel__label">Minimum rating</span>
           <select
             name="minimumRating"
             value={props.filters.minimumRating}
@@ -54,8 +49,8 @@ function FilterPanel(props) {
           </select>
         </label>
 
-        <label>
-          Runtime
+        <label className="filter-panel__group">
+          <span className="filter-panel__label">Runtime</span>
           <select name="runtime" value={props.filters.runtime} onChange={handleChange}>
             <option value="">Any runtime</option>
             <option value="short">Up to 100 minutes</option>
@@ -65,9 +60,12 @@ function FilterPanel(props) {
         </label>
       </div>
 
-      <button className="primaryButton spinButton" disabled={props.loading} type="submit">
-        {props.loading ? "Choosing..." : "Spin JIM"}
-      </button>
+      <div className="roulette-spin">
+        <p className="roulette-spin__count">Genre · Decade · Rating · Runtime</p>
+        <button className="spin-button" disabled={props.loading} type="submit">
+          {props.loading ? "Rolling…" : "Spin JIM"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -47,7 +47,7 @@ function MovieDetails(props) {
 
   if (error) {
     return (
-      <div className="pageWidth simplePage">
+      <div className="page shell simple-page">
         <ErrorMessage message={error} onRetry={handleRetry} />
       </div>
     );
@@ -62,14 +62,14 @@ function MovieDetails(props) {
   const movieIsFavorite = props.checkFavorite(movie.id);
 
   return (
-    <article className="detailPage">
+    <article className="page movie-page">
       <div
-        className="detailBackdrop"
+        className="movie-page__backdrop"
         style={backdropUrl ? { backgroundImage: `url(${backdropUrl})` } : undefined}
       ></div>
 
-      <div className="detailLayout pageWidth">
-        <div className="detailPoster">
+      <div className="movie-page__hero shell">
+        <div className="detail-poster poster">
           {posterUrl ? (
             <img src={posterUrl} alt={`${movie.title} poster`} />
           ) : (
@@ -77,33 +77,33 @@ function MovieDetails(props) {
           )}
         </div>
 
-        <div className="detailContent">
+        <div className="movie-page__content">
           <p className="eyebrow">Movie details</p>
-          <h1>{movie.title}</h1>
+          <h1 className="movie-page__title display">{movie.title}</h1>
           {movie.tagline && <p className="movieTagline">“{movie.tagline}”</p>}
-          <div className="detailFacts">
+          <div className="meta-strip">
             <span>{movie.release_date ? movie.release_date.slice(0, 4) : "Year unknown"}</span>
             <span>{movie.runtime ? `${movie.runtime} minutes` : "Runtime unknown"}</span>
             <span>★ {movie.vote_average ? movie.vote_average.toFixed(1) : "Not rated"}</span>
           </div>
-          <p className="overview">{movie.overview || "No overview is available for this movie."}</p>
+          <p className="movie-page__overview">{movie.overview || "No overview is available for this movie."}</p>
 
           {movie.genres && movie.genres.length > 0 && (
-            <ul className="genreList" aria-label="Movie genres">
+            <ul className="genre-list" aria-label="Movie genres">
               {movie.genres.map(function (genre) {
                 return <li key={genre.id}>{genre.name}</li>;
               })}
             </ul>
           )}
 
-          <div className="directorCredit">
+          <div className="director-credit">
             <span>Directed by</span>
             <strong>{director?.name || "Director unavailable"}</strong>
           </div>
 
-          <div className="buttonRow">
+          <div className="btn-row">
             <button
-              className="primaryButton"
+              className="btn btn--gold"
               aria-pressed={movieIsFavorite}
               onClick={function () {
                 props.onToggleFavorite(movie);
@@ -112,13 +112,13 @@ function MovieDetails(props) {
               {movieIsFavorite ? "♥ Remove favorite" : "♡ Add favorite"}
             </button>
             {director && (
-              <Link className="secondaryButton" to={`/director/${director.id}`}>
+              <Link className="btn" to={`/director/${director.id}`}>
                 Explore director
               </Link>
             )}
             {director && (
               <button
-                className="secondaryButton"
+                className="btn"
                 onClick={function () {
                   props.onLockDirector(director);
                 }}

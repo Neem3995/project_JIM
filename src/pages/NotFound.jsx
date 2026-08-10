@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 
 function NotFound() {
   return (
-    <div className="notFoundPage pageWidth simplePage">
+    <main className="page shell not-found-page">
       <p className="eyebrow">404 — Lost reel</p>
-      <h1>This page is not in the archive.</h1>
-      <Link className="primaryButton" to="/">
+      <h1 className="display">This page is not in the archive.</h1>
+      <Link className="btn btn--gold" to="/">
         Return home
       </Link>
-    </div>
+    </main>
   );
 }
 

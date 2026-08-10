@@ -1,108 +1,21 @@
-@keyframes reel-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: rotate(var(--float-rotate, -8deg)) translateY(0);
-  }
-
-  50% {
-    transform: rotate(var(--float-rotate, -8deg)) translateY(-8px);
-  }
-}
-
-@keyframes shimmer {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 12px rgba(217, 164, 65, 0.15), inset 0 1px 0 rgba(217, 164, 65, 0.1);
-  }
-
-  50% {
-    box-shadow: 0 0 28px rgba(217, 164, 65, 0.28), inset 0 1px 0 rgba(217, 164, 65, 0.18);
-  }
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes border-glow {
-  0%,
-  100% {
-    border-color: rgba(217, 164, 65, 0.25);
-  }
-
-  50% {
-    border-color: rgba(217, 164, 65, 0.5);
-  }
-}
-
-@keyframes ken-burns {
-  0% {
-    transform: scale(1.03);
-  }
-
-  100% {
-    transform: scale(1.08);
-  }
-}
+@keyframes grain-shift { 0%{transform:translate(0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-2%)} 100%{transform:translate(0)} }
+@keyframes page-enter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes rise-in { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+@keyframes projector-pulse { 0%,100%{opacity:0.55} 50%{opacity:0.95} }
+@keyframes strip-travel { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes frame-lock { 0%{opacity:0;filter:blur(14px);transform:scale(1.25)} 60%{opacity:1;filter:blur(0);transform:scale(0.98)} 100%{opacity:1;transform:scale(1)} }
+@keyframes light-sweep { from{transform:translateX(-120%) skewX(-18deg)} to{transform:translateX(320%) skewX(-18deg)} }
+@keyframes shutter-turn { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes scan-bar { 0%{transform:scaleX(0);transform-origin:left} 50%{transform:scaleX(1);transform-origin:left} 51%{transform:scaleX(1);transform-origin:right} 100%{transform:scaleX(0);transform-origin:right} }
+@keyframes lock-glow { 0%,100%{box-shadow:0 0 0 0 rgba(200,162,77,0.28)} 50%{box-shadow:0 0 32px 2px rgba(200,162,77,0.22)} }
+.anim-rise { animation: rise-in var(--dur-mid) var(--ease-cine) both; }
+.anim-delay-1 { animation-delay: 120ms; }
+.anim-delay-2 { animation-delay: 260ms; }
+.anim-delay-3 { animation-delay: 400ms; }
+.anim-delay-4 { animation-delay: 560ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
 /*
@@ -110,12 +23,10 @@
 FILE NOTES
 ==================================================
 PURPOSE:
-- Holds all animation keyframes in one file for the cinematic archive theme.
-MAJOR SECTIONS:
-- Reel rotation (loading spinner), reveal entrance (movie result slide-up), fade-in (generic entrance), float (hero card hover), shimmer (accent pulse), glow-pulse (Director Lock banner), gradient-shift (hero background), border-glow (accent border animation), ken-burns (backdrop slow zoom), and reduced-motion protection.
+- Holds Lovable's grain, page, projector, film-strip, reveal, light, loading, and lock motion.
 RESPONSIVE BEHAVIOR:
-- Motion is nearly removed when a user's operating system requests reduced motion. The prefers-reduced-motion rule applies to all elements including pseudo-elements.
+- Motion is nearly removed when the operating system requests reduced motion.
 SAFE PLACES TO EDIT:
-- Timing and transform distances can change; keep the reduced-motion section intact.
+- Timing and travel distances can change; keep the reduced-motion rule intact.
 ==================================================
 */

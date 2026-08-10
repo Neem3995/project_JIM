@@ -89,23 +89,28 @@ function Roulette(props) {
     : "";
 
   return (
-    <div className="roulettePage pageWidth">
-      <header className="pageIntro">
-        <p className="eyebrow">Movie roulette</p>
-        <h1>What are we watching?</h1>
-        <p>Give JIM a direction or leave the filters open for a surprise.</p>
-      </header>
+    <main className="page roulette-page">
+      <div className="shell">
+        <header className="roulette-page__head">
+          <div>
+            <p className="eyebrow">Movie roulette</p>
+            <h1 className="roulette-page__title display">
+              {props.lockedDirector ? <>Stay with <em>{props.lockedDirector.name}.</em></> : <>Let JIM <em>decide.</em></>}
+            </h1>
+          </div>
+          <p className="lede">Give JIM a direction or leave every filter open.</p>
+        </header>
 
       {props.lockedDirector ? (
-        <section className="lockedRoulette">
+        <section className="director-lock-banner locked-roulette">
           <p className="eyebrow">Director-specific roulette</p>
           <h2>{props.lockedDirector.name}</h2>
           <p>JIM will only search movies directed by this filmmaker.</p>
-          <div className="buttonRow">
-            <button className="primaryButton" disabled={loading} onClick={handleSpin}>
+          <div className="btn-row">
+            <button className="btn btn--gold" disabled={loading} onClick={handleSpin}>
               {loading ? "Choosing..." : `Roll another ${props.lockedDirector.name} movie`}
             </button>
-            <button className="secondaryButton" onClick={props.onUnlockDirector}>
+            <button className="btn" onClick={props.onUnlockDirector}>
               Unlock director
             </button>
           </div>
@@ -125,14 +130,14 @@ function Roulette(props) {
 
       {!loading && selectedMovie && (
         <section
-          className="movieReveal"
+          className="roulette-result movie-reveal"
           style={backdropUrl ? { backgroundImage: `url(${backdropUrl})` } : undefined}
         >
           <div className="revealShade"></div>
           <div className="revealContent">
             <div className="revealHeading">
               <p className="eyebrow">JIM chose</p>
-              <h2>{selectedMovie.title}</h2>
+              <h2 className="display">{selectedMovie.title}</h2>
               <p>
                 {selectedMovie.release_date
                   ? selectedMovie.release_date.slice(0, 4)
@@ -152,13 +157,13 @@ function Roulette(props) {
 
             <div className="revealActions">
               {selectedDirector && (
-                <Link className="secondaryButton" to={`/director/${selectedDirector.id}`}>
+                <Link className="btn" to={`/director/${selectedDirector.id}`}>
                   Explore director
                 </Link>
               )}
               {selectedDirector && !props.lockedDirector && (
                 <button
-                  className="secondaryButton"
+                  className="btn"
                   onClick={function () {
                     props.onLockDirector(selectedDirector);
                   }}
@@ -166,14 +171,15 @@ function Roulette(props) {
                   Lock director
                 </button>
               )}
-              <button className="primaryButton" onClick={handleSpin}>
+              <button className="btn btn--gold" onClick={handleSpin}>
                 Roll again
               </button>
             </div>
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </main>
   );
 }
 
