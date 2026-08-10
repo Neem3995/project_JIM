@@ -1,0 +1,33 @@
+function ErrorMessage(props) {
+  return (
+    <div className="errorBox" role="alert">
+      <p>{props.message}</p>
+      {props.onRetry && (
+        <button className="secondaryButton" onClick={props.onRetry}>
+          Try again
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default ErrorMessage;
+
+/*
+==================================================
+FILE NOTES
+==================================================
+PURPOSE:
+- Shows readable API or page errors without crashing the application.
+PROPS:
+- message explains the problem and onRetry optionally adds a retry button.
+STATE / HOOKS: None.
+EVENTS:
+- The retry button calls the parent page function when one is provided.
+API / DATA: None.
+CONNECTED FILES:
+- API pages use this after catching an error.
+TEAM EXPLANATION:
+- The parent decides what failed and what retry means. This component only keeps the error presentation consistent.
+==================================================
+*/

@@ -1,0 +1,423 @@
+.homeHero {
+  display: grid;
+  position: relative;
+  min-height: min(780px, calc(100vh - 78px));
+  align-items: center;
+  overflow: hidden;
+}
+
+.homeHero::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 9, 9, 0.98) 15%, rgba(9, 9, 9, 0.62) 60%, rgba(9, 9, 9, 0.95)),
+    radial-gradient(circle at 75% 42%, rgba(167, 44, 52, 0.42), transparent 28rem);
+  content: "";
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+.heroContent h1 {
+  max-width: 850px;
+  margin-bottom: 1.5rem;
+}
+
+.heroTagline {
+  max-width: 620px;
+  margin-bottom: 2rem;
+  color: #d3cbc0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.heroFrames {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 5% 8% 48%;
+}
+
+.heroFrames span {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(247, 240, 229, 0.18);
+  border-radius: 0.6rem;
+  background: linear-gradient(150deg, rgba(217, 164, 65, 0.3), rgba(15, 15, 15, 0.96) 60%);
+  box-shadow: var(--shadow);
+  transform: rotate(-8deg);
+}
+
+.heroFrames span:nth-child(2) {
+  top: 12%;
+  left: 27%;
+  background: linear-gradient(160deg, rgba(167, 44, 52, 0.56), rgba(15, 15, 15, 0.96) 62%);
+  transform: rotate(4deg);
+}
+
+.heroFrames span:nth-child(3) {
+  top: 5%;
+  left: 56%;
+  background: linear-gradient(145deg, rgba(53, 73, 82, 0.65), rgba(15, 15, 15, 0.96) 66%);
+  transform: rotate(11deg);
+}
+
+.journeySection,
+.simplePage,
+.roulettePage,
+.directorPage {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.sectionHeading,
+.pageIntro {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.sectionHeading h2,
+.pageIntro h1 {
+  margin-bottom: 1rem;
+}
+
+.pageIntro h1 {
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+}
+
+.journeyGrid,
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.journeyGrid article,
+.aboutGrid section {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(23, 22, 20, 0.75);
+}
+
+.journeyGrid article > span {
+  display: block;
+  margin-bottom: 3rem;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.journeyGrid h3,
+.aboutGrid h2 {
+  margin-bottom: 0.8rem;
+}
+
+.aboutGrid {
+  margin-bottom: 2rem;
+}
+
+.aboutGrid h2 {
+  font-size: 2rem;
+}
+
+.lockedRoulette {
+  border-color: rgba(217, 164, 65, 0.48);
+}
+
+.movieReveal {
+  position: relative;
+  min-height: 680px;
+  margin-top: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background-color: var(--panel);
+  background-position: center;
+  background-size: cover;
+  box-shadow: var(--shadow);
+  animation: reveal-up 500ms ease both;
+}
+
+.revealShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 9, 9, 0.98) 0%, rgba(9, 9, 9, 0.88) 48%, rgba(9, 9, 9, 0.52));
+}
+
+.revealContent {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  grid-template-columns: 1.5fr 260px;
+  gap: 2.5rem;
+  align-items: center;
+  min-height: 680px;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+
+.revealHeading h2 {
+  max-width: 700px;
+  margin-bottom: 0.9rem;
+  font-size: clamp(3rem, 7vw, 6rem);
+}
+
+.directedBy {
+  margin-top: 2rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.directedBy strong {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.revealActions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.detailPage {
+  position: relative;
+  min-height: 760px;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+  overflow: hidden;
+}
+
+.detailBackdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #151515;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.22;
+  filter: blur(2px);
+  transform: scale(1.03);
+}
+
+.detailBackdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bg) 0%, rgba(9, 9, 9, 0.83) 55%, rgba(9, 9, 9, 0.95));
+  content: "";
+}
+
+.detailLayout {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.detailPoster img,
+.directorPortrait img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.detailContent h1,
+.directorIntro h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+}
+
+.movieTagline {
+  color: #d9d1c5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.detailFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.3rem 0;
+}
+
+.detailFacts span,
+.genreList li {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #d6cec2;
+  font-size: 0.78rem;
+}
+
+.overview,
+.biography {
+  max-width: 760px;
+  color: #d0c8bd;
+  font-size: 1.02rem;
+}
+
+.genreList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directorCredit {
+  display: grid;
+  gap: 0.3rem;
+  margin: 2rem 0;
+}
+
+.directorCredit span {
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.directorCredit strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.directorHeader {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: start;
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.directorIntro {
+  padding-top: 1rem;
+}
+
+.biography {
+  max-height: 18rem;
+  overflow: auto;
+  padding-right: 1rem;
+}
+
+.filmographySection {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+
+.movieGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.archiveGrid {
+  position: relative;
+  padding-left: 1.4rem;
+  border-left: 1px solid rgba(217, 164, 65, 0.35);
+}
+
+.emptyState,
+.emptyMessage {
+  padding: clamp(2rem, 7vw, 5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin-bottom: 2rem;
+}
+
+.notFoundPage {
+  min-height: 60vh;
+  text-align: center;
+}
+
+@media (max-width: 950px) {
+  .journeyGrid,
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .journeyGrid article > span {
+    margin-bottom: 1.5rem;
+  }
+
+  .movieGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .heroFrames {
+    inset: 40% -20% 0 35%;
+    opacity: 0.55;
+  }
+
+  .revealContent,
+  .detailLayout,
+  .directorHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .revealContent .movieCard {
+    width: min(280px, 100%);
+  }
+
+  .detailPoster,
+  .directorPortrait {
+    width: min(300px, 76vw);
+  }
+
+  .movieGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .pageWidth {
+    width: min(100% - 1.5rem, 1180px);
+  }
+
+  .movieGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .movieCard {
+    width: min(340px, 100%);
+    margin-inline: auto;
+  }
+
+  .archiveGrid {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/*
+==================================================
+FILE NOTES
+==================================================
+PURPOSE:
+- Gives each route its cinematic layout while keeping the React code simple.
+MAJOR SECTIONS:
+- Home hero, journey cards, roulette reveal, movie details, director archive, grids, empty pages, and responsive rules.
+RESPONSIVE BEHAVIOR:
+- Multi-column layouts stack, grids reduce columns, and poster widths stay readable on phones.
+SAFE PLACES TO EDIT:
+- Hero gradients, spacing, grid column counts, and archive presentation are safe visual-polish areas for later teammates.
+==================================================
+*/

@@ -1,0 +1,43 @@
+@keyframes reel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+==================================================
+FILE NOTES
+==================================================
+PURPOSE:
+- Holds the small loading and movie-reveal animations in one place.
+MAJOR SECTIONS:
+- Reel rotation, reveal entrance, and reduced-motion protection.
+RESPONSIVE BEHAVIOR:
+- Motion is nearly removed when a user's operating system requests reduced motion.
+SAFE PLACES TO EDIT:
+- Timing and transform distances can change; keep the reduced-motion section intact.
+==================================================
+*/
