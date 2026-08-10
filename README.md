@@ -122,14 +122,24 @@ npm run build
 
 The production build is created in `dist`.
 
-## Netlify preparation
+## Live deployment
+
+JIM is deployed at:
+
+```text
+https://jim-journey-into-movies.netlify.app
+```
+
+Netlify project name: `jim-journey-into-movies`
 
 The repository includes:
 
 - `netlify.toml` with `npm run build` and `dist`
 - `public/_redirects` with the SPA fallback
 
-Add `VITE_TMDB_API_TOKEN` through Netlify's environment-variable settings before a production deployment. Do not place a token in `netlify.toml`.
+Add `VITE_TMDB_API_TOKEN` through Netlify's environment-variable settings, then trigger a new production deploy to enable live TMDB results. Do not place a token in `netlify.toml`.
+
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the verified release record and redeployment steps.
 
 ## Known limitations
 
@@ -152,6 +162,8 @@ Add `VITE_TMDB_API_TOKEN` through Netlify's environment-variable settings before
 - [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md)
 - [`docs/PRESENTATION_GUIDE.md`](docs/PRESENTATION_GUIDE.md)
 - [`docs/REVIEW_FLAGS.md`](docs/REVIEW_FLAGS.md)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - [`docs/agent-handoffs/01_CODEX_TO_CLAUDE.md`](docs/agent-handoffs/01_CODEX_TO_CLAUDE.md)
+- [`docs/agent-handoffs/04_CODEX_RELEASE_TO_TEAM.md`](docs/agent-handoffs/04_CODEX_RELEASE_TO_TEAM.md)
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

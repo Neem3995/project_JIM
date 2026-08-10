@@ -74,3 +74,21 @@ Preserve the current implementation for class scope. Record a server-side proxy 
 
 Claude review pass:
 Joseph confirmed this is a school project and the TMDB key's secrecy is not a concern for this phase; he does not need a proxy implemented now. Recommendation stands: keep current implementation, defer any proxy work indefinitely unless scope changes.
+
+---
+
+## FINAL CODEX RELEASE AUDIT — 2026-08-10
+
+Review Flag 001 remains **OPEN**.
+
+- No `.env.local` file or process-level TMDB token was available.
+- Local and hosted Home, About, Roulette, Favorites, custom 404, direct-route SPA fallback, missing-token error/retry, desktop layout, 390x844 mobile layout, and browser console were verified.
+- Production is live at `https://jim-journey-into-movies.netlify.app`.
+- Live TMDB success flow is still NOT RUN. Production shows the readable setup error until `VITE_TMDB_API_TOKEN` is configured in Netlify and a new deploy is created.
+
+Review Flag 002 remains **OPEN by design**.
+
+- No proxy or advanced architecture was added.
+- Secret scanning found no JWT-like credential.
+- `.env.local` remains ignored, and Netlify local state is ignored through `.netlify`.
+- The accepted frontend-only class-project security decision is unchanged.

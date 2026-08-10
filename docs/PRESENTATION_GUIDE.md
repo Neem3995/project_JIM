@@ -97,6 +97,18 @@ The first lint run warned about detail-page loading functions. Retry was changed
 
 No local TMDB token was available during Phase 1. The no-token error and retry interface were browser-tested, but live movie, director, lock, and favorite flows must be repeated with a locally configured token. This is recorded in `docs/REVIEW_FLAGS.md` instead of being presented as verified.
 
+### Netlify release
+
+The project had no existing Netlify site, so final Codex created and linked `jim-journey-into-movies`. A preview deployment was tested before production. Home, About, Roulette, and direct nested routes were verified on the hosted build with a clean browser console.
+
+Production URL:
+
+```text
+https://jim-journey-into-movies.netlify.app
+```
+
+The interface is live, but TMDB results still require `VITE_TMDB_API_TOKEN` in Netlify's environment-variable settings. This limitation should be explained during a demo instead of presenting live API behavior as verified.
+
 ## Suggested live demo order
 
 1. Show Home and explain the project problem.
