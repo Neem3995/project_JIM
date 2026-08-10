@@ -11,8 +11,18 @@
   inset: 0;
   background:
     linear-gradient(90deg, rgba(9, 9, 9, 0.98) 15%, rgba(9, 9, 9, 0.62) 60%, rgba(9, 9, 9, 0.95)),
-    radial-gradient(circle at 75% 42%, rgba(167, 44, 52, 0.42), transparent 28rem);
+    radial-gradient(circle at 75% 42%, rgba(167, 44, 52, 0.42), transparent 28rem),
+    radial-gradient(circle at 100% 50%, rgba(217, 164, 65, 0.12), transparent 45rem);
   content: "";
+}
+
+.homeHero::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 70%, rgba(217, 164, 65, 0.08), transparent 45rem);
+  content: "";
+  animation: gradient-shift 22s ease infinite;
+  pointer-events: none;
 }
 
 .heroContent {
@@ -27,9 +37,10 @@
 
 .heroTagline {
   max-width: 620px;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   color: #d3cbc0;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.8;
 }
 
 .heroFrames {
@@ -45,8 +56,16 @@
   border: 1px solid rgba(247, 240, 229, 0.18);
   border-radius: 0.6rem;
   background: linear-gradient(150deg, rgba(217, 164, 65, 0.3), rgba(15, 15, 15, 0.96) 60%);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), inset 0 0 40px rgba(217, 164, 65, 0.12);
   transform: rotate(-8deg);
+  animation: float 6s ease infinite;
+  --float-rotate: -8deg;
+}
+
+.heroFrames span:nth-child(1) {
+  animation-delay: 0s;
+  animation-duration: 6s;
+  --float-rotate: -8deg;
 }
 
 .heroFrames span:nth-child(2) {
@@ -54,6 +73,9 @@
   left: 27%;
   background: linear-gradient(160deg, rgba(167, 44, 52, 0.56), rgba(15, 15, 15, 0.96) 62%);
   transform: rotate(4deg);
+  animation-delay: 0.5s;
+  animation-duration: 7s;
+  --float-rotate: 4deg;
 }
 
 .heroFrames span:nth-child(3) {
@@ -61,6 +83,9 @@
   left: 56%;
   background: linear-gradient(145deg, rgba(53, 73, 82, 0.65), rgba(15, 15, 15, 0.96) 66%);
   transform: rotate(11deg);
+  animation-delay: 1s;
+  animation-duration: 8s;
+  --float-rotate: 11deg;
 }
 
 .journeySection,
@@ -95,18 +120,51 @@
 
 .journeyGrid article,
 .aboutGrid section {
+  position: relative;
   padding: 2rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
   background: rgba(23, 22, 20, 0.75);
+  transition: transform 350ms var(--ease-out-expo), border-color 350ms var(--ease-out-expo), box-shadow 350ms var(--ease-out-expo);
+}
+
+.journeyGrid article:hover,
+.aboutGrid section:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.journeyGrid article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  border-radius: 1rem 1rem 0 0;
+}
+
+.journeyGrid article:nth-child(1):hover {
+  border-color: rgba(217, 164, 65, 0.4); /* Gold */
+}
+
+.journeyGrid article:nth-child(2):hover {
+  border-color: rgba(167, 44, 52, 0.4); /* Crimson */
+}
+
+.journeyGrid article:nth-child(3):hover {
+  border-color: rgba(61, 122, 130, 0.4); /* Teal */
 }
 
 .journeyGrid article > span {
   display: block;
   margin-bottom: 3rem;
   color: var(--gold);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2rem;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 2.5rem;
+  text-shadow: 0 2px 10px rgba(217, 164, 65, 0.2);
 }
 
 .journeyGrid h3,
@@ -131,19 +189,21 @@
   min-height: 680px;
   margin-top: 3rem;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-gold);
   border-radius: 1.5rem;
   background-color: var(--panel);
   background-position: center;
   background-size: cover;
   box-shadow: var(--shadow);
-  animation: reveal-up 500ms ease both;
+  animation: reveal-up 600ms var(--ease-out-expo) both;
 }
 
 .revealShade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(9, 9, 9, 0.98) 0%, rgba(9, 9, 9, 0.88) 48%, rgba(9, 9, 9, 0.52));
+  background:
+    linear-gradient(90deg, rgba(9, 9, 9, 0.98) 0%, rgba(9, 9, 9, 0.88) 48%, rgba(9, 9, 9, 0.52)),
+    radial-gradient(circle at center, transparent 30%, rgba(9, 9, 9, 0.6) 100%);
 }
 
 .revealContent {
@@ -185,6 +245,11 @@
   grid-column: 1 / -1;
   flex-wrap: wrap;
   gap: 0.75rem;
+  background: rgba(9, 9, 9, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .detailPage {
@@ -203,6 +268,7 @@
   opacity: 0.22;
   filter: blur(2px);
   transform: scale(1.03);
+  animation: ken-burns 25s linear infinite alternate;
 }
 
 .detailBackdrop::after {
@@ -221,12 +287,18 @@
   align-items: center;
 }
 
-.detailPoster img,
+.detailPoster img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow), 0 0 40px rgba(217, 164, 65, 0.08);
+}
+
 .directorPortrait img {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 1rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 0 4px var(--panel), 0 0 0 5px var(--line-gold), var(--shadow);
 }
 
 .detailContent h1,
@@ -237,8 +309,8 @@
 
 .movieTagline {
   color: #d9d1c5;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.2rem;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
   font-style: italic;
 }
 
@@ -256,6 +328,13 @@
   border-radius: 999px;
   color: #d6cec2;
   font-size: 0.78rem;
+  transition: border-color 300ms ease, transform 300ms ease;
+}
+
+.detailFacts span:hover,
+.genreList li:hover {
+  border-color: var(--line-gold);
+  transform: translateY(-2px);
 }
 
 .overview,
@@ -278,6 +357,8 @@
   display: grid;
   gap: 0.3rem;
   margin: 2rem 0;
+  border-left: 3px solid var(--gold-dim);
+  padding-left: 1rem;
 }
 
 .directorCredit span {
@@ -300,6 +381,7 @@
   align-items: start;
   padding-bottom: clamp(4rem, 9vw, 8rem);
   border-bottom: 1px solid var(--line);
+  border-image: linear-gradient(90deg, transparent, var(--line-gold), transparent) 1;
 }
 
 .directorIntro {
@@ -312,8 +394,36 @@
   padding-right: 1rem;
 }
 
+.biography::-webkit-scrollbar {
+  width: 4px;
+}
+
+.biography::-webkit-scrollbar-track {
+  background: rgba(247, 240, 229, 0.05);
+}
+
+.biography::-webkit-scrollbar-thumb {
+  background: rgba(217, 164, 65, 0.3);
+  border-radius: 4px;
+}
+
 .filmographySection {
   padding-top: clamp(4rem, 8vw, 7rem);
+}
+
+.filmographySection h2 {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.filmographySection h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background: var(--gold);
 }
 
 .movieGrid {
@@ -326,24 +436,38 @@
   position: relative;
   padding-left: 1.4rem;
   border-left: 1px solid rgba(217, 164, 65, 0.35);
+  animation: border-glow 4s ease infinite;
 }
 
 .emptyState,
 .emptyMessage {
   padding: clamp(2rem, 7vw, 5rem);
-  border: 1px solid var(--line);
+  border: 1px dashed var(--line);
   border-radius: 1rem;
-  background: var(--panel);
+  background: radial-gradient(circle at center, rgba(23, 22, 20, 0.95), var(--panel));
   text-align: center;
 }
 
 .emptyState h2 {
   margin-bottom: 2rem;
+  color: var(--text-soft);
 }
 
 .notFoundPage {
   min-height: 60vh;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.notFoundPage h1 {
+  background: linear-gradient(135deg, var(--gold-light), var(--crimson));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 @media (max-width: 950px) {
@@ -419,5 +543,7 @@ RESPONSIVE BEHAVIOR:
 - Multi-column layouts stack, grids reduce columns, and poster widths stay readable on phones.
 SAFE PLACES TO EDIT:
 - Hero gradients, spacing, grid column counts, and archive presentation are safe visual-polish areas for later teammates.
+RECENT UPDATES:
+- Enhanced gradients, added ken-burns & float animations, hover states for cards, detailed styles for components.
 ==================================================
 */

@@ -16,6 +16,84 @@
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: rotate(var(--float-rotate, -8deg)) translateY(0);
+  }
+
+  50% {
+    transform: rotate(var(--float-rotate, -8deg)) translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(217, 164, 65, 0.15), inset 0 1px 0 rgba(217, 164, 65, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 28px rgba(217, 164, 65, 0.28), inset 0 1px 0 rgba(217, 164, 65, 0.18);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes border-glow {
+  0%,
+  100% {
+    border-color: rgba(217, 164, 65, 0.25);
+  }
+
+  50% {
+    border-color: rgba(217, 164, 65, 0.5);
+  }
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.03);
+  }
+
+  100% {
+    transform: scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -32,11 +110,11 @@
 FILE NOTES
 ==================================================
 PURPOSE:
-- Holds the small loading and movie-reveal animations in one place.
+- Holds all animation keyframes in one file for the cinematic archive theme.
 MAJOR SECTIONS:
-- Reel rotation, reveal entrance, and reduced-motion protection.
+- Reel rotation (loading spinner), reveal entrance (movie result slide-up), fade-in (generic entrance), float (hero card hover), shimmer (accent pulse), glow-pulse (Director Lock banner), gradient-shift (hero background), border-glow (accent border animation), ken-burns (backdrop slow zoom), and reduced-motion protection.
 RESPONSIVE BEHAVIOR:
-- Motion is nearly removed when a user's operating system requests reduced motion.
+- Motion is nearly removed when a user's operating system requests reduced motion. The prefers-reduced-motion rule applies to all elements including pseudo-elements.
 SAFE PLACES TO EDIT:
 - Timing and transform distances can change; keep the reduced-motion section intact.
 ==================================================

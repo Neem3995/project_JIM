@@ -1,20 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f7f0e5;
   background: #090909;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   --bg: #090909;
   --bg-soft: #111111;
   --panel: #171614;
   --panel-light: #22201c;
+  --panel-glass: rgba(23, 22, 20, 0.65);
   --text: #f7f0e5;
   --text-soft: #b9b1a5;
+  --text-dim: #7a7469;
   --gold: #d9a441;
   --gold-light: #f1ca78;
+  --gold-dim: rgba(217, 164, 65, 0.22);
   --crimson: #a72c34;
+  --crimson-soft: rgba(167, 44, 52, 0.35);
+  --accent-teal: #3d7a82;
   --line: rgba(247, 240, 229, 0.14);
+  --line-gold: rgba(217, 164, 65, 0.3);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --shadow-gold: 0 8px 40px rgba(217, 164, 65, 0.12);
+  --shadow-lift: 0 20px 50px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(217, 164, 65, 0.08);
+  --glow-gold: 0 0 30px rgba(217, 164, 65, 0.18);
+  --glow-crimson: 0 0 30px rgba(167, 44, 52, 0.2);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 * {
@@ -30,8 +46,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 80% 8%, rgba(167, 44, 52, 0.14), transparent 28rem),
-    radial-gradient(circle at 15% 50%, rgba(217, 164, 65, 0.07), transparent 32rem),
+    radial-gradient(ellipse at 80% 8%, rgba(167, 44, 52, 0.16), transparent 32rem),
+    radial-gradient(ellipse at 15% 50%, rgba(217, 164, 65, 0.08), transparent 36rem),
+    radial-gradient(ellipse at 50% 100%, rgba(61, 122, 130, 0.06), transparent 30rem),
     var(--bg);
 }
 
@@ -82,33 +99,59 @@ p {
 h1,
 h2,
 h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  line-height: 0.98;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 0.96;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
 }
 
 h1 {
   font-size: clamp(3rem, 8vw, 7.5rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 
 h2 {
   font-size: clamp(2rem, 4vw, 4rem);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 h3 {
   font-size: 1.5rem;
+  letter-spacing: -0.01em;
 }
 
 p {
   color: var(--text-soft);
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+::selection {
+  background: rgba(217, 164, 65, 0.35);
+  color: var(--text);
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-light);
+  outline: 2px solid var(--gold-light);
   outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(241, 202, 120, 0.15);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--panel-light);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
 }
 
 .appShell {
@@ -129,9 +172,10 @@ p {
 .eyebrow {
   margin-bottom: 0.8rem;
   color: var(--gold-light);
-  font-size: 0.75rem;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -146,21 +190,47 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  font-weight: 750;
-  letter-spacing: 0.02em;
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  transition:
+    transform 250ms var(--ease-out-expo),
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
 }
 
 .primaryButton {
-  padding: 0.9rem 1.45rem;
-  background: var(--gold);
+  padding: 0.9rem 1.6rem;
+  background: linear-gradient(135deg, var(--gold), #c89430);
   color: #17120a;
+  box-shadow: 0 4px 20px rgba(217, 164, 65, 0.25);
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(217, 164, 65, 0.35);
+}
+
+.primaryButton:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 12px rgba(217, 164, 65, 0.2);
 }
 
 .secondaryButton {
   padding: 0.85rem 1.35rem;
   border: 1px solid var(--line);
   background: rgba(9, 9, 9, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-gold);
+  box-shadow: var(--glow-gold);
+}
+
+.secondaryButton:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .smallButton,
@@ -175,6 +245,15 @@ p {
   color: var(--bg);
 }
 
+.smallButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(247, 240, 229, 0.15);
+}
+
+.smallButton:active {
+  transform: translateY(0) scale(0.97);
+}
+
 .favoriteButton {
   border: 1px solid var(--line);
   background: transparent;
@@ -183,6 +262,16 @@ p {
 .favoriteButton[aria-pressed="true"] {
   border-color: rgba(167, 44, 52, 0.8);
   color: #ffb7bd;
+  box-shadow: 0 0 16px rgba(167, 44, 52, 0.15);
+}
+
+.favoriteButton:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 44, 52, 0.5);
+}
+
+.favoriteButton:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .textButton {
@@ -192,12 +281,13 @@ p {
   color: var(--text-soft);
 }
 
-.primaryButton:hover,
-.secondaryButton:hover,
-.smallButton:hover,
-.favoriteButton:hover,
 .textButton:hover {
   transform: translateY(-2px);
+  color: var(--text);
+}
+
+.textButton:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .buttonRow {
@@ -213,7 +303,7 @@ FILE NOTES
 PURPOSE:
 - Sets shared colors, typography, sizing, focus, buttons, and page-width rules.
 MAJOR SECTIONS:
-- Theme variables, element reset, typography, accessibility focus, layout helpers, and buttons.
+- Google Fonts import, theme variables (expanded with gold-dim, crimson-soft, accent-teal, glow variables, easing curves), element reset, typography (Playfair Display headings, Inter body), text selection, accessibility focus (double-ring glow), custom scrollbar, layout helpers, and buttons (gradient primary, glassmorphism secondary, active press states).
 RESPONSIVE BEHAVIOR:
 - clamp() lets headings scale smoothly and pageWidth keeps safe side space.
 SAFE PLACES TO EDIT:
