@@ -7,6 +7,15 @@
 .home-hero__title { font-size: var(--step-5); line-height: 0.78; letter-spacing: -0.04em; }
 .home-hero__title em { color: var(--jim-gold); font-style: italic; }
 .home-hero__sub { margin: var(--space-3) 0 0; color: var(--jim-ivory-dim); font-size: var(--step--1); letter-spacing: 0.5em; text-transform: uppercase; }
+.home-hero { position: relative; display: flex; min-height: 100vh; flex-direction: column; justify-content: center; padding: 10rem var(--gutter) var(--space-6); overflow: hidden; }
+.home-hero__media { position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 48% 48%,rgba(200,162,77,0.12),transparent 24%),linear-gradient(90deg,#050505 0%,#0c0b09 45%,#080706 100%); }
+.home-hero__projector { position: absolute; inset: 0; opacity: 0.85; background: linear-gradient(83deg,transparent 0 27%,rgba(238,210,148,0.035) 39%,rgba(215,177,102,0.12) 58%,transparent 78%),radial-gradient(circle at 28% 54%,#0b0b0a 0 5%,#171511 5.5% 7%,transparent 8%),radial-gradient(ellipse at 34% 55%,rgba(208,172,102,0.12),transparent 36%); animation: projector-pulse 7s ease-in-out infinite; }
+.home-hero__media::after { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(7,7,7,0.96) 8%,rgba(7,7,7,0.35) 60%,rgba(7,7,7,0.9)),linear-gradient(180deg,rgba(7,7,7,0.85),rgba(7,7,7,0.2) 45%,rgba(7,7,7,0.98)); content: ""; }
+.home-hero__beam { position: absolute; inset: 0; z-index: -1; background: var(--glow-projector); animation: projector-pulse 7s ease-in-out infinite; }
+.home-hero__index { position: absolute; top: 7rem; right: var(--gutter); margin: 0; color: var(--jim-ivory-faint); font-size: 0.58rem; letter-spacing: var(--tracking-wide); text-transform: uppercase; writing-mode: vertical-rl; }
+.home-hero__title { font-size: var(--step-5); line-height: 0.78; letter-spacing: -0.04em; }
+.home-hero__title em { color: var(--jim-gold); font-style: italic; }
+.home-hero__sub { margin: var(--space-3) 0 0; color: var(--jim-ivory-dim); font-size: var(--step--1); letter-spacing: 0.5em; text-transform: uppercase; }
 .home-hero__claim { max-width: 16ch; margin: var(--space-5) 0 var(--space-3); font-size: var(--step-3); line-height: 0.95; }
 .home-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-5); }
 .home-hero__wall { position: absolute; z-index: 0; top: 50%; right: calc(var(--gutter) * -0.5); display: grid; grid-template-columns: repeat(3,150px); gap: 1.1rem; opacity: 0.62; filter: saturate(0.8); transform: translateY(-50%) rotate(-9deg); }
@@ -24,6 +33,20 @@
 .home-closing__title { margin-bottom: var(--space-4); font-size: var(--step-4); }
 
 .roulette-page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.roulette-page__head p {
+  margin: 0;
+  color: var(--jim-ivory-dim);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-cine), transform var(--dur-fast) var(--ease-cine);
+}
+.roulette-page__head p:hover {
+  color: var(--jim-ivory);
+  transform: translateX(4px);
+}
 .roulette-page__title { max-width: 14ch; font-size: var(--step-4); }
 .roulette-page__title em { color: var(--jim-gold); font-style: italic; }
 .locked-roulette { margin-bottom: var(--space-4); }
@@ -69,7 +92,12 @@
 .director-filmography { padding-top: var(--space-6); }
 .filmography-head { align-items: end; }
 .filmography-head h2 { margin: 0; font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; }
-.archive-grid { position: relative; }
+.archive-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: var(--space-4) var(--space-3); 
+  position: relative; 
+}
 
 .vault-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: var(--hairline) solid var(--jim-line); }
 .vault-head p { margin-bottom: 0; color: var(--jim-ivory-dim); }
@@ -85,7 +113,163 @@
 .about-quote { max-width: 22ch; margin: var(--space-6) 0; color: var(--jim-ivory); font-family: var(--font-display); font-size: var(--step-3); font-style: italic; line-height: 1.15; }
 .not-found-page { display: flex; min-height: 75vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .not-found-page h1 { max-width: 12ch; margin-bottom: var(--space-4); font-size: var(--step-4); }
+.roulette-page__title { 
+  max-width: 14ch; 
+  font-size: var(--step-4); 
+}
 
+.roulette-page__title em { 
+  color: var(--jim-gold); 
+  font-style: italic; 
+  text-shadow: 0 0 30px rgba(200, 162, 77, 0.28);
+}
+
+.roulette-page__head p {
+  margin: 0;
+  color: var(--jim-ivory-dim);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-cine), transform var(--dur-fast) var(--ease-cine);
+}
+
+.roulette-page__head p:hover {
+  color: var(--jim-ivory);
+  transform: translateX(4px);
+}
+
+/* High-Impact Spin Button */
+.spin-button { 
+  position: relative; 
+  isolation: isolate; 
+  overflow: hidden; 
+  padding: 0.35em 0.9em; 
+  border: var(--hairline) solid var(--jim-gold); 
+  color: var(--jim-ivory); 
+  font-family: var(--font-display); 
+  font-size: clamp(2.4rem, 7vw, 5.5rem); 
+  line-height: 0.9; 
+  letter-spacing: -0.02em; 
+  box-shadow: 0 0 25px rgba(200, 162, 77, 0.12);
+  transition: color var(--dur-mid), border-color var(--dur-mid), box-shadow var(--dur-mid), transform var(--dur-fast); 
+}
+
+.spin-button::after { 
+  position: absolute; 
+  inset: 0; 
+  z-index: -1; 
+  background: var(--jim-gold); 
+  content: ""; 
+  transform: translateY(101%); 
+  transition: transform var(--dur-mid) var(--ease-shutter); 
+}
+
+.spin-button:hover { 
+  color: #0a0803; 
+  border-color: var(--jim-gold-bright); 
+  box-shadow: 0 0 45px rgba(200, 162, 77, 0.4);
+  transform: translateY(-2px);
+}
+
+.spin-button:hover::after { 
+  transform: none; 
+}
+.vault-head p {
+  color: var(--jim-ivory-dim);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.vault-head p strong,
+.vault-head span {
+  color: var(--jim-gold);
+  font-weight: 500;
+}
+
+/* Atmospheric Empty State */
+.vault-empty {
+  position: relative;
+  padding: var(--space-7) 0;
+  border-bottom: var(--hairline) solid var(--jim-line);
+  text-align: center;
+  isolation: isolate;
+}
+
+.vault-empty::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 85vw);
+  height: min(350px, 50vh);
+  background: radial-gradient(ellipse at center, rgba(200, 162, 77, 0.1) 0%, rgba(7, 7, 7, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vault-empty__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--step-3);
+  letter-spacing: -0.01em;
+  color: var(--jim-ivory);
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Find A Movie Button Polish */
+.vault-empty .btn,
+.vault-empty a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9em 2em;
+  border: var(--hairline) solid rgba(200, 162, 77, 0.45);
+  border-radius: var(--radius-xs);
+  color: var(--jim-gold-bright);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(200, 162, 77, 0.08);
+  transition: border-color var(--dur-fast) var(--ease-cine), 
+              box-shadow var(--dur-fast) var(--ease-cine), 
+              transform var(--dur-fast) var(--ease-cine), 
+              color var(--dur-fast);
+}
+
+.vault-empty .btn:hover,
+.vault-empty a:hover {
+  color: #0b0b0b;
+  background: var(--jim-gold);
+  border-color: var(--jim-gold-bright);
+  box-shadow: 0 0 35px rgba(200, 162, 77, 0.35);
+  transform: translateY(-2px);
+}
+.vault-head > p:last-child,
+.vault-head > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: var(--hairline) solid var(--jim-line-strong);
+  border-radius: var(--radius-xs);
+  background: rgba(241, 236, 226, 0.03);
+  color: var(--jim-ivory-dim);
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Gold Highlight for the Number */
+.vault-head > p:last-child strong,
+.vault-head > span:last-child strong {
+  color: var(--jim-gold);
+  font-weight: 600;
+}
 /*
 ==================================================
 FILE NOTES
