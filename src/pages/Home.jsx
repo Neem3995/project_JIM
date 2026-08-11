@@ -1,13 +1,54 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { getPopularMovies, getImageUrl } from "../services/tmdb";
 
-const posterMovies = [
-  { title: "Interstellar", year: "2014", rating: "8.7", tone: "ice" },
-  { title: "Memento", year: "2000", rating: "8.4", tone: "ash" },
-  { title: "The Prestige", year: "2006", rating: "8.5", tone: "gold" },
-  { title: "Following", year: "1998", rating: "7.5", tone: "steel" },
-  { title: "Inception", year: "2010", rating: "8.8", tone: "crimson" },
-  { title: "Oppenheimer", year: "2023", rating: "8.1", tone: "ember" },
+// Fallback movies with full poster paths
+const fallbackMovies = [
+  { 
+    title: "Interstellar", 
+    year: "2014", 
+    rating: "8.7", 
+    tone: "ice", 
+    poster_path: "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" 
+  },
+  { 
+    title: "The Dark Knight", 
+    year: "2008", 
+    rating: "9.0", 
+    tone: "ash", 
+    poster_path: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg" 
+  },
+  { 
+    title: "Pulp Fiction", 
+    year: "1994", 
+    rating: "8.9", 
+    tone: "ember", 
+    poster_path: "/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" 
+  },
+  { 
+    title: "The Godfather", 
+    year: "1972", 
+    rating: "9.2", 
+    tone: "gold", 
+    poster_path: "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" 
+  },
+  { 
+    title: "Inception", 
+    year: "2010", 
+    rating: "8.8", 
+    tone: "crimson", 
+    poster_path: "/oYuLE291o21B132R21I8f36qJ3g.jpg" 
+  },
+  { 
+    title: "Fight Club", 
+    year: "1999", 
+    rating: "8.4", 
+    tone: "steel", 
+    poster_path: "/pB8O2333P8GF2333.jpg" 
+  }
 ];
+
+const tones = ["ice", "ash", "gold", "steel", "crimson", "ember"];
 
 const steps = [
   { number: "01", title: "Choose", text: "Tell JIM what kind of movie you want tonight." },
@@ -17,21 +58,82 @@ const steps = [
   { number: "05", title: "Lock", text: "Stay inside their filmography until you're done." },
 ];
 
-function PosterFrame(props) {
+const shuffleArray = (array) => {
+  return [...array].sort(() => 0.5 - Math.random());
+};
+
+function PosterFrame({ movie, index }) {
+  const year = movie.release_date ? movie.release_date.substring(0, 4) : (movie.year || "");
+  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : (movie.rating || "");
+  const toneClass = movie.tone || tones[index % tones.length];
+  
+  // Use getImageUrl helper from tmdb.js
+  const posterUrl = movie.poster_path ? getImageUrl(movie.poster_path, "w500") : null;
+
   return (
-    <div className={`poster tone-${props.movie.tone}`}>
+    <div className={`poster tone-${toneClass}`} style={{ overflow: "hidden", position: "relative" }}>
       <span className="poster__perf poster__perf--left"></span>
       <span className="poster__perf poster__perf--right"></span>
-      <h3 className="poster__title">{props.movie.title}</h3>
-      <div className="poster__sub">
-        <span>{props.movie.year}</span>
-        <span>{props.movie.rating}</span>
+
+      {posterUrl && (
+        <img
+          src={posterUrl}
+          alt=""
+          onError={(e) => { e.target.style.display = 'none'; }}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: 0.55,
+            zIndex: 0,
+          }}
+        />
+      )}
+
+      {/* Gradient overlay to preserve text legibility */}
+      <div 
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 100%)",
+          zIndex: 1
+        }} 
+      />
+
+      <h3 className="poster__title" style={{ position: "relative", zIndex: 2 }}>{movie.title}</h3>
+      <div className="poster__sub" style={{ position: "relative", zIndex: 2 }}>
+        <span>{year}</span>
+        <span>★ {rating}</span>
       </div>
     </div>
   );
 }
 
 function Home() {
+  const [movies, setMovies] = useState(() => shuffleArray(fallbackMovies).slice(0, 6));
+
+  useEffect(() => {
+    const loadLiveMovies = async () => {
+      try {
+        // Fetch a random page (1 through 10) from TMDB
+        const randomPage = Math.floor(Math.random() * 10) + 1;
+        const tmdbData = await getPopularMovies(randomPage);
+
+        if (tmdbData && tmdbData.length > 0) {
+          console.log("SUCCESS: Fetched TMDB movies!", tmdbData);
+          const randomSix = shuffleArray(tmdbData).slice(0, 6);
+          setMovies(randomSix);
+        }
+      } catch (error) {
+        console.error("TMDB Fetch error (using randomized fallbacks):", error);
+      }
+    };
+
+    loadLiveMovies();
+  }, []);
+
   return (
     <main>
       <section className="home-hero">
@@ -39,9 +141,10 @@ function Home() {
           <div className="home-hero__projector"></div>
         </div>
         <div className="home-hero__beam" aria-hidden="true"></div>
+
         <div className="home-hero__wall" aria-hidden="true">
-          {posterMovies.map(function (movie) {
-            return <PosterFrame key={movie.title} movie={movie} />;
+          {movies.map(function (movie, idx) {
+            return <PosterFrame key={movie.id || `${movie.title}-${idx}`} movie={movie} index={idx} />;
           })}
         </div>
 
@@ -66,10 +169,11 @@ function Home() {
 
       <div className="film-strip" aria-hidden="true">
         <div className="film-strip__track">
-          {[...posterMovies, ...posterMovies].map(function (movie, index) {
+          {[...movies, ...movies].map(function (movie, index) {
+            const year = movie.release_date ? movie.release_date.substring(0, 4) : (movie.year || "");
             return (
               <span className="film-strip__item" key={`${movie.title}-${index}`}>
-                {movie.title}<span>{movie.year}</span>
+                {movie.title}<span>{year}</span>
               </span>
             );
           })}
