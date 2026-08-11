@@ -46,7 +46,7 @@ export async function getGenres() {
   return data.genres;
 }
 
-export async function discoverMovies(filters) {
+export async function discoverMovies(filters = {}) {
   const parameters = {
     language: "en-US",
     sort_by: "popularity.desc",
@@ -130,6 +130,15 @@ export async function getDirectorMovies(directorId) {
       }) === index
     );
   });
+}
+
+// NEW FUNCTION: Fetch popular movies by page
+export async function getPopularMovies(page = 1) {
+  const data = await requestTmdb("/movie/popular", {
+    language: "en-US",
+    page: page.toString(),
+  });
+  return data.results;
 }
 
 /*
