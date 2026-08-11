@@ -4,6 +4,8 @@
 
 JIM is a React movie-roulette application for anyone who spends too long deciding what to watch. A user can set a few preferences, let JIM choose one TMDB movie, open its details, explore the director's filmography, and lock that director for a more focused roulette journey.
 
+**Live site:** [jim-journey-into-movies.netlify.app](https://jim-journey-into-movies.netlify.app)
+
 ## Main features
 
 - Cinematic interactive landing page
@@ -123,12 +125,6 @@ npm run build
 The production build is created in `dist`.
 
 ## Live deployment
-
-JIM is deployed at:
-
-```text
-https://jim-journey-into-movies.netlify.app
-```
 
 Netlify project name: `jim-journey-into-movies`
 
